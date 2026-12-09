@@ -1,0 +1,74 @@
+{
+  "name": "@vettly/mcp",
+  "version": "0.1.12",
+  "mcpName": "io.github.code-with-brian/vettly",
+  "description": "MCP server for content moderation with Claude and Cursor. Content moderation policy testing.",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "bin": {
+    "vettly-mcp": "./dist/bin/vettly-mcp.js"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "smithery.yaml"
+  ],
+  "scripts": {
+    "build": "tsup src/index.ts src/bin/vettly-mcp.ts --format esm,cjs --clean",
+    "dev": "tsup src/index.ts src/bin/vettly-mcp.ts --format esm --watch",
+    "test": "echo \"no tests\""
+  },
+  "keywords": [
+    "mcp",
+    "mcp-server",
+    "model-context-protocol",
+    "vettly",
+    "content-moderation",
+    "moderation",
+    "content-safety",
+    "trust-safety",
+    "ai",
+    "claude",
+    "cursor",
+    "anthropic",
+    "ugc-moderation",
+    "text-moderation",
+    "image-moderation",
+    "video-moderation",
+    "hate-speech-detection",
+    "nsfw-detection",
+    "csam-detection",
+    "spam-detection"
+  ],
+  "author": "Vettly",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/nextauralabs/vettly-mcp.git"
+  },
+  "homepage": "https://vettly.dev/mcp",
+  "publishConfig": {
+    "access": "public"
+  },
+  "bugs": {
+    "url": "https://github.com/nextauralabs/vettly-mcp/issues"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.12.0",
+    "@vettly/sdk": "^0.2.8",
+    "zod": "^3.22.4"
+  },
+  "devDependencies": {
+    "@types/node": "^20",
+    "tsup": "^8.5.1",
+    "typescript": "^5.9.3"
+  }
+}

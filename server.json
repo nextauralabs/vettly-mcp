@@ -1,0 +1,37 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.code-with-brian/vettly",
+  "title": "Vettly",
+  "description": "Policy-governed content moderation for AI agents: text, image and video, with auditable decisions.",
+  "websiteUrl": "https://docs.vettly.dev/integrations/mcp",
+  "version": "0.1.12",
+  "packages": [
+    {
+      "registryType": "npm",
+      "identifier": "@vettly/mcp",
+      "version": "0.1.12",
+      "transport": {
+        "type": "stdio"
+      },
+      "environmentVariables": [
+        {
+          "name": "VETTLY_API_KEY",
+          "description": "Your Vettly API key. Free at https://vettly.dev (15,000 decisions/month, no card).",
+          "isRequired": true,
+          "isSecret": true,
+          "format": "string"
+        },
+        {
+          "name": "VETTLY_API_URL",
+          "description": "API base URL. Defaults to https://api.vettly.dev",
+          "isRequired": false,
+          "format": "string"
+        }
+      ]
+    }
+  ],
+  "repository": {
+    "url": "https://github.com/nextauralabs/vettly-mcp",
+    "source": "github"
+  }
+}

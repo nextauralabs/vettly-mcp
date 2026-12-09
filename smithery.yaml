@@ -1,0 +1,19 @@
+# Smithery configuration file: https://smithery.ai/docs/config#smitheryyaml
+
+startCommand:
+  type: stdio
+
+configSchema:
+  type: object
+  properties:
+    vettlyApiKey:
+      type: string
+      description: Your Vettly API key (starts with vettly_live_ or vettly_test_). Leave empty for demo mode (10 requests/day). Get one free at https://vettly.dev
+    apiUrl:
+      type: string
+      default: https://api.vettly.dev
+      description: Custom API base URL. Only change this for self-hosted Vettly instances.
+
+commandFunction:
+  |-
+  (config) => ({ command: 'npx', args: ['-y', '@vettly/mcp'], env: { ...(config.vettlyApiKey ? { VETTLY_API_KEY: config.vettlyApiKey } : {}), ...(config.apiUrl && config.apiUrl !== 'https://api.vettly.dev' ? { VETTLY_API_URL: config.apiUrl } : {}) } })

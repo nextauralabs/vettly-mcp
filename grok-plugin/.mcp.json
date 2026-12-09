@@ -1,0 +1,13 @@
+{
+  "mcpServers": {
+    "vettly": {
+      "type": "http",
+      "url": "https://api.vettly.dev/mcp",
+      "description": "Policy-governed content moderation and trust-and-safety decisions for text, image, and video via Vettly.",
+      "headers": {
+        "Authorization": "Bearer ${VETTLY_API_KEY}"
+      },
+      "note": "Vettly Content Moderation MCP server. Requires VETTLY_API_KEY from https://vettly.dev."
+    }
+  }
+}
